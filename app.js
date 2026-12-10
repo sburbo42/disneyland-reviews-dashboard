@@ -4,6 +4,8 @@ fetch("chart-data.json")
     const totalReviews = document.getElementById("total-reviews");
     totalReviews.textContent = data.totalReviews.toLocaleString();
 
+    Chart.defaults.color = "#0208a1";
+
     const parkColors = {
       California: "#113ccf",
       "Hong Kong": "#f28c28",
@@ -13,17 +15,18 @@ fetch("chart-data.json")
     new Chart(document.getElementById("park-chart"), {
       type: "bar",
       data: {
-        labels: Object.keys(data.byPark),
+        labels: Object.keys(data.byPark).reverse(),
         datasets: [
           {
             label: "Average Rating",
-            data: Object.values(data.byPark),
+            data: Object.values(data.byPark).reverse(),
             backgroundColor: "#113ccf",
           },
         ],
       },
       options: {
         indexAxis: "y",
+        aspectRatio: 3,
         plugins: {
           legend: {
             display: false,

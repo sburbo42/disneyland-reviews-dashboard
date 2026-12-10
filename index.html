@@ -1,35 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Disneyland Guest Reviews Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header>
-        <h1>Disneyland Guest Reviews</h1>
-        <p>What <span id="total-reviews"></span> reviews say about Disneyland California, Paris, and Hong Kong</p>
+      <h1>Disneyland Guest Reviews</h1>
+      <p>
+        What <span id="total-reviews"></span> reviews say about Disneyland
+        California, Paris, and Hong Kong
+      </p>
     </header>
 
     <main>
-        <section class="chart-card">
-            <h2>Average Rating by Park</h2>
-            <canvas id="park-chart"></canvas>
-        </section>
+      <section class="chart-card">
+        <h2>Average Rating by Park</h2>
+        <canvas id="park-chart"></canvas>
+        <p class="finding">
+          Disneyland California rates highest at 4.41 stars, followed by Hong
+          Kong at 4.20 and Paris at 3.96. The gap between the highest and lowest
+          is nearly half a star, which is a meaningful difference across
+          thousands of reviews.
+        </p>
+      </section>
 
-        <section class="chart-card">
-            <h2>Average Rating by Month</h2>
-            <canvas id="month-chart"></canvas>
-        </section>
+      <section class="chart-card">
+        <h2>Average Rating by Month</h2>
+        <canvas id="month-chart"></canvas>
+        <p class="finding">
+          Disneyland California has consistently higher ratings than the other
+          two parks, and its ratings peak in the summer. Hong Kong and Paris
+          both see their lowest ratings in August, possibly because it's peak
+          vacation season in Europe and Asia.
+        </p>
+      </section>
 
-        <section class="chart-card">
-            <h2>Topics in Low vs. High Rated Reviews</h2>
-            <canvas id="topics-chart"></canvas>
-        </section>
+      <section class="chart-card">
+        <h2>Topics in Low vs. High Rated Reviews</h2>
+        <canvas id="topics-chart"></canvas>
+        <p class="finding">
+          Waiting is the most common topic in low-rated reviews, but it also
+          appears in nearly a quarter of high-rated reviews. Low-rated reviews
+          were about 8 times more likely to mention "rude" and about 3 times
+          more likely to mention "closed," so how guests are treated matters as
+          much as how long they wait.
+        </p>
+      </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="app.js"></script>
-</body>
+  </body>
 </html>
