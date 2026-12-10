@@ -24,8 +24,17 @@ fetch("chart-data.json")
       },
       options: {
         indexAxis: "y",
+        plugins: {
+          legend: {
+            display: false,
+          },
+        },
         scales: {
-          x: { min: 0, max: 5 },
+          x: {
+            min: 0,
+            max: 5,
+            title: { display: true, text: "Average Rating (out of 5)" },
+          },
         },
       },
     });
@@ -47,12 +56,19 @@ fetch("chart-data.json")
           "Nov",
           "Dec",
         ],
-        datasets: Object.entries(data.byMonth).map(([park, ratings]) => ({
+                datasets: Object.entries(data.byMonth).map(([park, ratings]) => ({
           label: park,
           data: ratings,
           borderColor: parkColors[park],
           backgroundColor: parkColors[park],
         })),
+      },
+      options: {
+        scales: {
+          y: {
+            title: { display: true, text: "Average Rating (out of 5)" },
+          },
+        },
       },
     });
 
@@ -75,6 +91,9 @@ fetch("chart-data.json")
       },
       options: {
         indexAxis: "y",
+        scales: {
+            x: { display: true, title: { display: true, text: "% of Reviews Mentioning Topic" } },
+        }
       },
     });
   });
