@@ -59,7 +59,7 @@ fetch("chart-data.json")
           "Nov",
           "Dec",
         ],
-                datasets: Object.entries(data.byMonth).map(([park, ratings]) => ({
+        datasets: Object.entries(data.byMonth).map(([park, ratings]) => ({
           label: park,
           data: ratings,
           borderColor: parkColors[park],
@@ -95,8 +95,19 @@ fetch("chart-data.json")
       options: {
         indexAxis: "y",
         scales: {
-            x: { display: true, title: { display: true, text: "% of Reviews Mentioning Topic" } },
-        }
+          x: {
+            display: true,
+            title: { display: true, text: "% of Reviews Mentioning Topic" },
+          },
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (context) =>
+                `${context.dataset.label}: ${context.parsed.x}%`,
+            },
+          },
+        },
       },
     });
   });
