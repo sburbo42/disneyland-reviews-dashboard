@@ -22,4 +22,15 @@ fetch("chart-data.json")
         },
       },
     });
+
+    new Chart(document.getElementById("month-chart"), {
+        type: "line",
+        data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            datasets: Object.entries(data.byMonth).map(([park, ratings]) => ({
+                label: park,
+                data: ratings,
+            })),
+        },
+    });
   });
