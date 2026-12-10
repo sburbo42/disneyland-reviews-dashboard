@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disneyland Guest Reviews Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Disneyland Guest Reviews</h1>
+        <p>What <span id="total-reviews"></span> reviews say about Disneyland California, Paris, and Hong Kong</p>
+    </header>
+
+    <main>
+        <section class="chart-card">
+            <h2>Average Rating by Park</h2>
+            <canvas id="park-chart"></canvas>
+        </section>
+
+        <section class="chart-card">
+            <h2>Average Rating by Month</h2>
+            <canvas id="month-chart"></canvas>
+        </section>
+
+        <section class="chart-card">
+            <h2>Topics in Low vs. High Rated Reviews</h2>
+            <canvas id="topics-chart"></canvas>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
