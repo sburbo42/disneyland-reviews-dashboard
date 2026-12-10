@@ -33,4 +33,24 @@ fetch("chart-data.json")
             })),
         },
     });
+
+        new Chart(document.getElementById("topics-chart"), {
+      type: "bar",
+      data: {
+        labels: data.topics.labels,
+        datasets: [
+          {
+            label: "Low (1-2 stars)",
+            data: data.topics.low,
+          },
+          {
+            label: "High (4-5 stars)",
+            data: data.topics.high,
+          },
+        ],
+      },
+      options: {
+        indexAxis: "y",
+      },
+    });
   });
